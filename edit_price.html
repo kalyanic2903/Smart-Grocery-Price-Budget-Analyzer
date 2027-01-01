@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Price</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 6px;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>✏️ Edit Price</h2>
+
+    <form method="POST">
+
+        <label>Item Name</label>
+        <input
+            type="text"
+            name="item_name"
+            value="{{ price[1] }}"
+            required
+        >
+
+        <label>Store Name</label>
+        <input
+            type="text"
+            name="store_name"
+            value="{{ price[2] }}"
+            required
+        >
+
+        <label>Price</label>
+        <input
+            type="number"
+            step="0.01"
+            name="price"
+            value="{{ price[3] }}"
+            required
+        >
+
+        <label>Price Date</label>
+        <input
+            type="date"
+            name="price_date"
+            value="{{ price[5] }}"
+            required
+        >
+
+        <button type="submit">
+            Update Price
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('price_comparison') }}">
+        ← Back to Price Comparison
+    </a>
+
+</div>
+
+</body>
+</html>

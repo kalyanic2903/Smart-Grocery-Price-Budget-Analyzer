@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Purchase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ Edit Purchase</h1>
+
+    <form method="POST">
+
+        <label>Grocery Item</label>
+        <input
+            type="text"
+            name="item_name"
+            value="{{ purchase[1] }}"
+            required
+        >
+
+        <label>Quantity</label>
+        <input
+            type="number"
+            name="quantity"
+            step="0.01"
+            value="{{ purchase[2] }}"
+            required
+        >
+
+        <label>Price</label>
+        <input
+            type="number"
+            name="price"
+            step="0.01"
+            value="{{ purchase[3] }}"
+            required
+        >
+
+        <label>Category</label>
+
+        <select name="category" required>
+
+            <option value="Grains"
+                {% if purchase[4] == "Grains" %}selected{% endif %}>
+                Grains
+            </option>
+
+            <option value="Vegetables"
+                {% if purchase[4] == "Vegetables" %}selected{% endif %}>
+                Vegetables
+            </option>
+
+            <option value="Fruits"
+                {% if purchase[4] == "Fruits" %}selected{% endif %}>
+                Fruits
+            </option>
+
+            <option value="Dairy"
+                {% if purchase[4] == "Dairy" %}selected{% endif %}>
+                Dairy
+            </option>
+
+            <option value="Snacks"
+                {% if purchase[4] == "Snacks" %}selected{% endif %}>
+                Snacks
+            </option>
+
+            <option value="Beverages"
+                {% if purchase[4] == "Beverages" %}selected{% endif %}>
+                Beverages
+            </option>
+
+            <option value="Other"
+                {% if purchase[4] == "Other" %}selected{% endif %}>
+                Other
+            </option>
+
+        </select>
+
+        <label>Purchase Date</label>
+
+        <input
+            type="date"
+            name="purchase_date"
+            value="{{ purchase[5] }}"
+            required
+        >
+
+        <button type="submit">
+            💾 Update Purchase
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('purchase_tracking') }}">
+        ← Back to Purchase Tracking
+    </a>
+
+</div>
+
+</body>
+</html>

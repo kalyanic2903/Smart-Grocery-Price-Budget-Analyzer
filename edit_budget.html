@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Budget</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .back-btn {
+            display: block;
+            width: 180px;
+            margin: 25px auto 0;
+            padding: 12px;
+            text-align: center;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ Edit Budget</h1>
+
+    <form method="POST">
+
+        <label>Monthly Grocery Budget</label>
+
+        <input
+            type="number"
+            name="monthly_budget"
+            step="0.01"
+            value="{{ budget[1] }}"
+            required
+        >
+
+        <label>Category / Item Name</label>
+
+        <input
+            type="text"
+            name="category"
+            value="{{ budget[2] }}"
+            required
+        >
+
+        <label>Budget Date</label>
+
+        <input
+            type="date"
+            name="budget_date"
+            value="{{ budget[3] }}"
+            required
+        >
+
+        <button type="submit">
+            💾 Update Budget
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('budget_management') }}" class="back-btn">
+        ⬅ Back to Budget
+    </a>
+
+</div>
+
+</body>
+</html>

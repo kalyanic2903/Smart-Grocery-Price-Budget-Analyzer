@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Grocery Item</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Smart Grocery
+        </div>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('grocery_items') }}">Grocery Items</a>
+        </div>
+
+    </nav>
+
+
+    <div class="grocery-container">
+
+        <h1>✏️ Edit Grocery Item</h1>
+
+        <p>Update your grocery item details</p>
+
+
+        <form method="POST">
+
+            <label>Item Name:</label>
+
+            <input type="text"
+                   name="item_name"
+                   value="{{ item[1] }}"
+                   required>
+
+
+            <label>Category:</label>
+
+            <input type="text"
+                   name="category"
+                   value="{{ item[2] }}"
+                   required>
+
+
+            <label>Quantity:</label>
+
+            <input type="number"
+                   name="quantity"
+                   value="{{ item[3] }}"
+                   required>
+
+
+            <label>Unit:</label>
+
+            <input type="text"
+                   name="unit"
+                   value="{{ item[4] }}"
+                   required>
+
+
+            <button type="submit">
+                Update Grocery Item
+            </button>
+
+        </form>
+
+
+        <br>
+
+        <a href="{{ url_for('grocery_items') }}">
+            ← Back to Grocery Items
+        </a>
+
+    </div>
+
+</body>
+
+</html>

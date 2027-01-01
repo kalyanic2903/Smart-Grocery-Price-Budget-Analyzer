@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Analysis</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6fa;
+            color: #26384a;
+        }
+
+        /* Top Header */
+        .navbar {
+            background: #193b63;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .navbar h2 {
+            font-size: 23px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 25px auto;
+        }
+
+        /* Feature Heading */
+        .feature-heading {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .page-title {
+            color: #193b63;
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #687789;
+            font-size: 16px;
+        }
+
+        /* Highest Spending Item */
+        .highlight-card {
+            background: white;
+            border-left: 6px solid #36577f;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        .highlight-card h3 {
+            color: #687789;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .highlight-card p {
+            font-size: 29px;
+            font-weight: bold;
+            color: #193b63;
+            margin-bottom: 12px;
+        }
+
+        .highlight-card div {
+            color: #527ba8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .section-title {
+            color: #193b63;
+            font-size: 21px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5eaf0;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th {
+            background: #193b63;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        tr:hover {
+            background: #eef3f9;
+        }
+
+        /* Expense Chart */
+        .chart-row {
+            margin: 22px 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-weight: bold;
+            color: #34465e;
+            gap: 10px;
+        }
+
+        .bar-background {
+            width: 100%;
+            height: 18px;
+            background: #e5eaf0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0;
+            background: #527ba8;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #788596;
+        }
+
+        /* Back Button */
+        .btn-back {
+            display: inline-block;
+            margin: 10px 0 30px;
+            padding: 12px 22px;
+            text-align: center;
+            background: #193b63;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #36577f;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #7b8795;
+            padding: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .navbar h2 {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .feature-heading {
+                padding: 18px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .section-card {
+                padding: 17px;
+            }
+
+            .highlight-card {
+                padding: 22px 15px;
+            }
+
+            .highlight-card p {
+                font-size: 25px;
+            }
+
+            .chart-label {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Project Header -->
+    <div class="navbar">
+        <h2>🛒 Smart Grocery Price & Budget Analyzer</h2>
+    </div>
+
+    <div class="container">
+
+        <!-- Feature Heading -->
+        <div class="feature-heading">
+            <h1 class="page-title">📊 Expense Analysis</h1>
+
+            <p class="subtitle">
+                Analyze your grocery expenses item-wise and category-wise.
+            </p>
+        </div>
+
+        <!-- Highest Spending Item -->
+        <div class="highlight-card">
+
+            <h3>🏆 Highest Spending Item</h3>
+
+            <p>{{ highest_item }}</p>
+
+            <div>
+                Total Expense:
+                ₹{{ "%.2f"|format(highest_expense|float) }}
+            </div>
+
+        </div>
+
+        <!-- Item-wise Expense -->
+        <div class="section-card">
+
+            <h2 class="section-title">🛒 Item-wise Expense</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Total Expense</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in item_expenses %}
+
+                        <tr>
+                            <td>{{ item[0] }}</td>
+                            <td>₹{{ "%.2f"|format(item[1]|float) }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="2">No purchase records found.</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Category-wise Expense -->
+        <div class="section-card">
+
+            <h2 class="section-title">📂 Category-wise Expense</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Total Expense</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for category in category_expenses %}
+
+                        <tr>
+                            <td>{{ category[0] }}</td>
+                            <td>₹{{ "%.2f"|format(category[1]|float) }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="2">No category records found.</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Item-wise Expense Chart -->
+        <div class="section-card">
+
+            <h2 class="section-title">📈 Item-wise Expense Chart</h2>
+
+            {% for item in item_expenses %}
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+                    <span>{{ item[0] }}</span>
+
+                    <span>
+                        ₹{{ "%.2f"|format(item[1]|float) }}
+                    </span>
+                </div>
+
+                <div class="bar-background">
+                    <div class="bar"
+                         data-width="{{ ((item[1]|float / max_item_expense|float) * 100) if max_item_expense|float > 0 else 0 }}">
+                    </div>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">
+                No expense data available.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Back to Dashboard -->
+        <a href="{{ url_for('dashboard') }}" class="btn-back">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Grocery Price & Budget Analyzer
+    </div>
+
+    <!-- Chart Bar Width -->
+    <script>
+        document.querySelectorAll('.bar').forEach(function(bar) {
+            bar.style.width = bar.dataset.width + '%';
+        });
+    </script>
+
+</body>
+</html>
