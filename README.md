@@ -25,4 +25,4 @@ The main objective of this project is to help users compare grocery prices, mana
 
 ## Developed By
 Kalyani Chaudhari
-MCA Student
+
